@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        /* Personal Theme: Deep Midnight & Gold */
+        :root {
+            --bg: #0f172a;
+            --card: #3e0880;
+            --text: #f8fafc;
+            --accent: #fbbf24;
+            --btn-bg: #334155;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calc-container {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 320px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        #display {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 2.5rem;
+            text-align: right;
+            margin-bottom: 1rem;
+            outline: none;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            aspect-ratio: 1/1;
+            border-radius: 16px;
+            border: none;
+            background: var(--btn-bg);
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:active { transform: scale(0.9); }
+        button:hover { filter: brightness(1.2); }
+
+        .op { color: var(--accent); }
+        .equals { 
+            background: var(--accent); 
+            color: var(--bg);
+            grid-column: span 2;
+            aspect-ratio: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calc-container">
+        <input type="text" id="display" placeholder="0" readonly>
+        <div class="grid">
+            <button class="op" onclick="clearAll()">AC</button>
+            <button class="op" onclick="backspace()">DEL</button>
+            <button class="op" onclick="press('%')">%</button>
+            <button class="op" onclick="press('/')">÷</button>
+            
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button class="op" onclick="press('*')">×</button>
+            
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button class="op" onclick="press('-')">−</button>
+            
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button class="op" onclick="press('+')">+</button>
+            
+            <button onclick="press('0')">0</button>
+            <button onclick="press('.')">.</button>
+            <button class="equals" onclick="solve()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+
+        function press(val) {
+            if (display.value === "0" || display.value === "Error") display.value = "";
+            display.value += val;
+        }
+
+        function clearAll() { display.value = ""; }
+
+        function backspace() { display.value = display.value.slice(0, -1); }
+
+        function solve() {
+            try {
+                // Using Function instead of eval for slightly better security
+                display.value = new Function('return ' + display.value)();
+            } catch {
+                display.value = "Error";
+            }
+        }
+
+        // Add keyboard support so only YOU know the shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= 0 && e.key <= 9) press(e.key);
+            if (e.key === 'Enter') solve();
+            if (e.key === 'Backspace') backspace();
+            if (['+', '-', '*', '/'].includes(e.key)) press(e.key);
+        });
+    </script>
+</body>
+</html>
